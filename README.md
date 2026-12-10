@@ -4,7 +4,7 @@
 
 `baton-ringcentral` is a connector [RingCentral](https://www.ringcentral.com/) for built using the [Baton SDK](https://github.com/conductorone/baton-sdk). This connector syncs data with the platform, allowing you to list the users and roles available withing your company. It also allows the asignation and revoke of roles for each user.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -20,13 +20,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_DOMAIN_URL=domain_url -e BATON_API_KEY=apiKey -e BATON_USERNAME=username public.ecr.aws/conductorone/baton-ringcentral:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-ringcentral/cmd/baton-ringcentral@main
 
 baton-ringcentral --ringcentral-client-id --ringcentral-client-secret --ringcentral-jwt
